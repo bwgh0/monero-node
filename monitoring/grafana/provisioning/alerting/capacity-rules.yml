@@ -443,10 +443,13 @@ groups:
               to: 0
             datasourceUid: PBFA97CFB590B2093
             model:
-              # Egress of this month (UTC) at the pace so far, against the included
-              # traffic. Quiet on days 1 to 3, when the pace is not yet stable.
+              # Egress of this month (UTC) so far, plus the days left at the median
+              # daily egress of the last 7 UTC days, against the included traffic.
+              # The median ignores a burst of one or two days: a 350 GB burst on
+              # 12-02 made the old pace forecast (month so far / days so far) read
+              # 148% on day 4, for a month that ends near 50%. Quiet on days 1 to 3.
               expr: >-
-                (max(capacity_host_tx_month_bytes) / ((day_of_month() - 1 + hour() / 24) / days_in_month()) / max(capacity_traffic_included_bytes)) and on() (day_of_month() >= 4)
+                ((max(capacity_host_tx_month_bytes) + quantile_over_time(0.5, max(increase(capacity_host_network_bytes_total{direction="tx"}[1d]))[7d:1d]) * (days_in_month() - day_of_month() + 1 - hour() / 24)) / max(capacity_traffic_included_bytes)) and on() (day_of_month() >= 4)
               instant: true
               range: false
               refId: A

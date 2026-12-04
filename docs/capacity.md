@@ -101,7 +101,7 @@ value of now.
 | Onion RPC Connections High / Critical | onion-proxy sockets above 50% / 80% of the private-IP cap | 10m / 5m | warning / critical |
 | Public IP At RPC Cap | a public client IP holds as many sockets as the public-proxy per-IP cap | 15m | warning |
 | RPC Busy High / Critical | the 2 restricted RPC threads are busy above 50% / 80% of the time | 15m / 10m | warning / critical |
-| Monthly Traffic High | the month will use more than 80% of the included egress (from day 4) | 1h | warning |
+| Monthly Traffic High | the month will use more than 80% of the included egress (month so far plus the days left at the 7-day median; from day 4) | 1h | warning |
 | Included Traffic Used Up | the month used more than the included egress | 1h | warning |
 | OOM Kill | the kernel killed a process for lack of memory | 0s | critical |
 | Capacity Metrics Stale | the capacity file is older than 5 minutes | 5m | warning |
