@@ -97,7 +97,7 @@ services:
   nginx:
     # nginx, pinned by the digest of its multi-arch index. onion-proxy and
     # monerod-rpc-proxy use the same image.
-    image: nginx:1.30-alpine@sha256:970364228b1e4f932abc22d321932816782cca8a20b85a77552a7cfe9acfb3b5
+    image: nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
     container_name: nginx
     restart: unless-stopped
     read_only: true
@@ -201,7 +201,7 @@ services:
     # work. nginx ends TLS with the cert of monerod, and all requests share
     # one pool of sockets to the restricted RPC (monerod:18089). No host
     # port. See onion-proxy.conf.
-    image: nginx:1.30-alpine@sha256:970364228b1e4f932abc22d321932816782cca8a20b85a77552a7cfe9acfb3b5
+    image: nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
     container_name: onion-proxy
     restart: unless-stopped
     read_only: true
@@ -237,7 +237,7 @@ services:
     # monerod did), and keeps one small pool of TLS sockets to the restricted
     # RPC (monerod:18089). A client reset or reconnect ends here, so it never
     # reaches monerod's per-IP counter, which can leak. See public-proxy.conf.
-    image: nginx:1.30-alpine@sha256:970364228b1e4f932abc22d321932816782cca8a20b85a77552a7cfe9acfb3b5
+    image: nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
     container_name: public-proxy
     restart: unless-stopped
     read_only: true
@@ -307,7 +307,7 @@ services:
       driver: "none"
 
   monerod-rpc-proxy:
-    image: nginx:1.30-alpine@sha256:970364228b1e4f932abc22d321932816782cca8a20b85a77552a7cfe9acfb3b5
+    image: nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
     container_name: monerod-rpc-proxy
     restart: unless-stopped
     read_only: true
