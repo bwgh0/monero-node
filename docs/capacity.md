@@ -106,7 +106,6 @@ value of now.
 | OOM Kill | the kernel killed a process for lack of memory | 0s | critical |
 | Capacity Metrics Stale | the capacity file is older than 5 minutes | 5m | warning |
 | Capacity Metrics Broken | a part of the capacity script failed | 15m | warning |
-| Egress Rate High | the host sends at 5 times the pace of its included traffic | 30m | warning |
 | monerod CPU High | monerod uses more than 70% of its CPU limit | 30m | warning |
 | monerod CPU Throttled | the cgroup throttles monerod in more than 10% of periods | 15m | warning |
 | monerod Memory High | anonymous memory above 75% of the memory limit | 15m | warning |
@@ -261,17 +260,6 @@ The capacity alerts are blind.
 1. Run `bash /opt/monero-node/scripts/capacity-metrics.sh` by hand and read the error.
 2. Check /etc/cron.d/monero-node-capacity, the textfile directory and the
    `part` label of the failed part.
-
-### Egress Rate High
-
-For 30 minutes, the host sends at a pace of 5 times its included traffic
-(`INCLUDED_TRAFFIC_BYTES`) per 30 days: 51 Mbit/s with 3 TiB (US), 339 Mbit/s
-with 20 TiB (EU).
-
-1. Split by container (`capacity_netns_network_bytes_total`). P2P peaks come
-   from peers that sync from this node. RPC peaks come from restores.
-2. For abuse from one client, check Public IP At RPC Cap. For P2P, think about
-   `--limit-rate-up`.
 
 ### monerod CPU High, monerod CPU Throttled
 
