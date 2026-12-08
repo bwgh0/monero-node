@@ -16,11 +16,16 @@ apiVersion: 1
 # RPC Clients Reconnecting went out on 2026-11-11: it fired for one wallet
 # with a wrong setting (plain HTTP to the TLS port), which only its owner can
 # fix. Public IP At RPC Cap still covers wallets refused at the per-IP cap.
+# Egress Rate High went out on 2026-12-08: it fired for one wallet restore
+# (18 GB in a few hours) that cost a few dollars. Monthly Traffic High still
+# warns before the month uses the included traffic.
 deleteRules:
   - orgId: 1
     uid: alert-digest-missing
   - orgId: 1
     uid: alert-rpc-churn
+  - orgId: 1
+    uid: alert-egress-rate
 
 groups:
   - orgId: 1
@@ -660,51 +665,6 @@ groups:
     folder: alerts
     interval: 1m
     rules:
-      - uid: alert-egress-rate
-        title: Egress Rate High
-        condition: C
-        noDataState: OK
-        execErrState: KeepLast
-        data:
-          - refId: A
-            relativeTimeRange:
-              from: 600
-              to: 0
-            datasourceUid: PBFA97CFB590B2093
-            model:
-              # Bits per second out of the host, only while the pace would send 5 times
-              # this box's included traffic in 30 days: 51 Mbit/s with 3 TiB, 339 Mbit/s
-              # with 20 TiB. Empty below that, and noDataState OK keeps it quiet.
-              expr: max(rate(capacity_host_network_bytes_total{direction="tx"}[30m])) * 8 > 5 * max(capacity_traffic_included_bytes) * 8 / 2592000
-              instant: true
-              range: false
-              refId: A
-          - refId: B
-            datasourceUid: __expr__
-            model:
-              type: reduce
-              expression: A
-              reducer: last
-              refId: B
-          - refId: C
-            datasourceUid: __expr__
-            model:
-              type: threshold
-              expression: B
-              conditions:
-                - evaluator:
-                    type: gt
-                    params: [0]
-              refId: C
-        for: 30m
-        annotations:
-          summary: "The host sends {{ with .Values.B }}{{ humanize .Value }}bit/s{{ else }}at an unknown rate{{ end }}"
-          affected: "Nobody yet. At this pace the month uses far more than the included traffic."
-          first_step: "Split the egress by container in Grafana with capacity_netns_network_bytes_total."
-          description: "P2P peaks come from peers that sync from this node. RPC peaks come from wallet restores. For one client, look for Public IP At RPC Cap. For P2P, consider --limit-rate-up. See Egress Rate High in docs/capacity.md."
-        labels:
-          severity: warning
-
       - uid: alert-monerod-cpu
         title: monerod CPU High
         condition: C
