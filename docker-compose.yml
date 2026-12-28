@@ -123,7 +123,7 @@ services:
   certbot:
     # certbot with the Route 53 DNS plugin, pinned by the digest of its
     # multi-arch index. scripts/setup.sh also takes this image from here.
-    image: certbot/dns-route53:v5.8.0@sha256:38fdfaed25f1e2554b22b835d257756afcfe3acacb8f943ec0884c251e561130
+    image: certbot/dns-route53:v5.12.1@sha256:21825f496a70a8eb306c8ec2c0e1c43c875564a32ec5910210071c509b4ac8ed
     container_name: certbot
     restart: unless-stopped
     volumes:
